@@ -17,6 +17,15 @@ public class AlunoService {
 		public AlunoService(AlunoRepository alunoRepository) {
 			this.alunoRepository = alunoRepository;
 		}
+		
+		//Query method
+		public List <Aluno> buscarPorCidade (String cidade) {
+			return alunoRepository.findByCidade(cidade);
+		}
+		
+		public List <Aluno> buscarPorNome (String nome) {
+			return alunoRepository.findByNome(nome);
+		}
 
 		public Aluno salvar(Aluno aluno) {
 			return alunoRepository.save(aluno);

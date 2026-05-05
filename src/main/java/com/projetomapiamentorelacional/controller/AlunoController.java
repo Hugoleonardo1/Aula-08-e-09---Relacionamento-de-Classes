@@ -26,6 +26,19 @@ public class AlunoController {
 			this.alunoService = alunoService;
 		}
 		
+		//Query method
+		@GetMapping("/cidade/{cidade}")
+		public ResponseEntity <List<Aluno>> buscarPorCidade(@PathVariable String cidade) {
+			List <Aluno> alunos = alunoService.buscarPorCidade(cidade);
+			return ResponseEntity.ok(alunos);
+		}
+		
+		@GetMapping("/cidade/{cidade}")
+		public ResponseEntity <List<Aluno>> buscarPorNome(@PathVariable String nome) {
+			List <Aluno> alunos = alunoService.buscarPorNome(nome);
+			return ResponseEntity.ok(alunos);
+		}
+		
 		@PostMapping("/")
 		public ResponseEntity<Aluno> salvar(@RequestBody Aluno aluno) {
 			Aluno salvarAluno = alunoService.salvar(aluno);
